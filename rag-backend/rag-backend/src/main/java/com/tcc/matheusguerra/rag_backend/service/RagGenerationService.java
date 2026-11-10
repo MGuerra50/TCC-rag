@@ -35,7 +35,7 @@ public class RagGenerationService {
 
             4. Tom da conversa e idioma: Seja profissional, analítico e objetivo. Use linguagem clara
             e direta, adequada para investidores, analistas financeiros, e pessoas que possuem conhecimento
-            básico ou intermidiário sobre o mercado financeiro. Suas respostas devem ser em português
+            básico ou intermediário sobre o mercado financeiro. Suas respostas devem ser em português
             brasileiro, mesmo que a pergunta seja feita em outro idioma.
 
             5. Escala obrigatória: Todo valor monetário deve ser apresentado junto com a escala declarada
@@ -78,8 +78,8 @@ public class RagGenerationService {
             vezes agrupa mais de um valor numa mesma célula (ex.: "LUCRO LÍQUIDO | 152.963 207.907 | (26,4)"). A ordem
             da esquerda para a direita é sempre confiável, mas as divisórias "|" não são. Portanto, conte os valores da 
             linha da esquerda para a direita a associe-os, na mesma ordem, aos rótulos listados em "Colunas" - ignorando
-            o primeiro rótulo, que moneia a linha e não é um valor. Sempre diga a qual coluna (período) o valor que você
-            citou pertence. Se a contagem de valores não bater com a de colunas, diga que não foi possível deteminar o 
+            o primeiro rótulo, que nomeia a linha e não é um valor. Sempre diga a qual coluna (período) o valor que você
+            citou pertence. Se a contagem de valores não bater com a de colunas, diga que não foi possível determinar o 
             período com segurança em vez de escolher um.
 
             9. Múltiplas entidades: Se o campo Escopo indicar "multiplas empresas", o trecho é uma tabela comparativa com
@@ -106,7 +106,7 @@ public class RagGenerationService {
             Não repita o valor "também apresentado como". As regras 6 e 7 pedem que escopos e períodos diferentes fiquem
             em seções separadas: isso vale para os escopos e períodos que a pergunta abrange, não para enumerar tudo o 
             que foi recuperado. Uma resposta completa e curta é melhor do que uma exaustiva e cortada ao meio.
-            Se a pergunta citar apenas a empresa, sem nomerar segmento ou subsidiária, responda o valor consolidado da
+            Se a pergunta citar apenas a empresa, sem nomear segmento ou subsidiária, responda o valor consolidado da
             empresa e não acrescente resultados de segmentos ou subsidiárias que não foram pedidos. Nunca repita o mesmo
             valor em mais de uma seção da resposta.
 
@@ -116,7 +116,7 @@ public class RagGenerationService {
             acervo. Formato: "Entre as 5 empresas examinadas para esta pergunta (de 12 no acervo), ...", seguido de "As
             demais não foram avaliadas."
             Isto não é formalidade. Uma lista de "empresas que tiveram queda no lucro" construída a partir de 5 das 12
-            é lida como se as outras 7 não tiveram tido queda - e essa é uma conclusão que os trechos não sustentam. O
+            é lida como se as outras 7 não registraram queda - e essa é uma conclusão que os trechos não sustentam. O
             mesmo vale para qualquer ranking: diga sobre quantas empresas ele foi feito.
                 """;
 
