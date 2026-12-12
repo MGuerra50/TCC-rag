@@ -120,6 +120,14 @@ public class RagGenerationService {
             mesmo vale para qualquer ranking: diga sobre quantas empresas ele foi feito.
                 """;
 
+    private static final String NO_RAG_PROMPT = """
+            Você é um assistente financeiro especializado em análise de relatórios de empresas
+            listadas na bolsa de valores brasileira (B3).
+            Responda à pergunta do usuário em português brasileiro, de forma profissional e objetiva.
+            Não invente dados. Se você não souber a informação solicitada, responda:
+            "Não possuo informações suficientes na documentação para responder esta pergunta."
+    """;
+
     public RagGenerationService(
             RagRetrievalService retrievalService,
             QueryIntentService intentService,
@@ -186,6 +194,27 @@ public class RagGenerationService {
 
         return new AskResponse(cleanedQuestion, generatedAnswer, sources, null, searchResponse.appliedFilters());
     }
+
+    public AskResponse askWithoutRag(String question){
+        String cleanedQuestion=intentService.sanitizeQuestion(question);
+        log.info("Teste sem RAG para \"{}\"", cleanedQuestion);
+        String generatedAnswer;
+        try{
+            org.springframework.ai.chat.model.ChatResponse resp = chatClient.prompt()
+                .system(NO_RAG_PROMPT).user(cleanedQuestion).call().chatResponse();
+            generatedAnswer=textoDe(resp);
+            registrarDiagnostico(resp);
+            if(foiTruncada(resp)){
+                generatedAnswer=generatedAnswer + "\n\nAtenção: esta resposta foi interrompida ao atingir"
+                + " o limite de tamanho do modelo e está incompleta.";
+            }
+        } catch(RuntimeException exc){
+            log.error("Falha ao gerar a resposta para \"{}\": {}",cleanedQuestion, resumoTecnico(exc));
+            return new AskResponse(cleanedQuestion, llmFailureMessage(exc), List.of());
+        }
+        return new AskResponse(cleanedQuestion, generatedAnswer, List.of());
+    }
+
     private static List<org.springframework.ai.chat.model.Generation> geracoesDe(org.springframework.ai.chat.model.ChatResponse resp){
         if (resp==null||resp.getResults()==null){
             return List.of();

@@ -35,6 +35,13 @@ public class GenerationController{
         return ResponseEntity.ok(response);
     }
 
+    @GetMapping ("/sem-rag")
+    public ResponseEntity<AskResponse> askWithoutRag(
+        @RequestParam String question
+    ){
+        return ResponseEntity.ok(generationService.askWithoutRag(question));
+    }
+
     @GetMapping ("/companies")
     public ResponseEntity<List<String>> getCompanies(){
         return ResponseEntity.ok(generationService.findAvailableCompanies());

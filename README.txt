@@ -13,3 +13,7 @@ Iniciar (banco de dados já preenchido):
     - Pode ser feito pelo PowerShell com $env:GeminiAPIKeyRAG="sua_chave_da_api_aqui"
 3. No PowerShell rodar "cd rag-backend/rag-backend", em seguida rodar ".\mvnw spring-boot:run" ou ".\mvnw.cmd spring-boot:run"
 4. A API ficará disponível em http://localhost:8081
+
+Teste sem RAG:
+1. Acessar no PowerShell a pasta teste-sem-rag que está na raiz do projeto (já com banco e api rodando)
+2. Executar o seguinte comando: powershell -ExecutionPolicy Bypass -File .\rodar_teste_sem_rag.ps1

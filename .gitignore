@@ -44,3 +44,5 @@ Desktop.ini
 pgdata/
 .agents/
 .gemini/
+respostas_sem_rag.csv
+.csv
