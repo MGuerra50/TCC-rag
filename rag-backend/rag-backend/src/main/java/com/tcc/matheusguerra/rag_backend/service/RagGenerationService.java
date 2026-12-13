@@ -196,12 +196,19 @@ public class RagGenerationService {
     }
 
     public AskResponse askWithoutRag(String question){
+        return askWithoutRag(question, true);
+    }
+
+    public AskResponse askWithoutRag(String question, boolean comPrompt){
         String cleanedQuestion=intentService.sanitizeQuestion(question);
-        log.info("Teste sem RAG para \"{}\"", cleanedQuestion);
+        log.info("Teste sem RAG para \"{}\" (prompt do sistema={})", cleanedQuestion, comPrompt);
         String generatedAnswer;
         try{
-            org.springframework.ai.chat.model.ChatResponse resp = chatClient.prompt()
-                .system(NO_RAG_PROMPT).user(cleanedQuestion).call().chatResponse();
+            ChatClient.ChatClientRequestSpec pedido = chatClient.prompt();
+            if (comPrompt){
+                pedido=pedido.system(NO_RAG_PROMPT);
+            }
+            org.springframework.ai.chat.model.ChatResponse resp = pedido.user(cleanedQuestion).call().chatResponse();
             generatedAnswer=textoDe(resp);
             registrarDiagnostico(resp);
             if(foiTruncada(resp)){

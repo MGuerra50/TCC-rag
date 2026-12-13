@@ -37,9 +37,10 @@ public class GenerationController{
 
     @GetMapping ("/sem-rag")
     public ResponseEntity<AskResponse> askWithoutRag(
-        @RequestParam String question
+        @RequestParam String question,
+        @RequestParam (defaultValue = "true") boolean semPrompt
     ){
-        return ResponseEntity.ok(generationService.askWithoutRag(question));
+        return ResponseEntity.ok(generationService.askWithoutRag(question, !semPrompt));
     }
 
     @GetMapping ("/companies")
