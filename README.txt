@@ -17,3 +17,7 @@ Iniciar (banco de dados já preenchido):
 Teste sem RAG:
 1. Acessar no PowerShell a pasta teste-sem-rag que está na raiz do projeto (já com banco e api rodando)
 2. Executar o seguinte comando: powershell -ExecutionPolicy Bypass -File .\rodar_teste_sem_rag.ps1
+
+Teste sem RAG e sem prompt do sistema:
+1. Acessar no PowerShell a pasta teste-sem-rag que está na raiz do projeto (já com banco e api rodando)
+2. Executar o seguinte comando: powershell -ExecutionPolicy Bypass -File .\rodar_teste_sem_rag.ps1 -SemPrompt
